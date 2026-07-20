@@ -27,16 +27,19 @@ export function Pricing() {
       setAppliedCoupon(cleanCode);
       setCouponInput(cleanCode);
       localStorage.setItem('ugclab_coupon', cleanCode);
+      window.dispatchEvent(new Event('couponChanged'));
       setMessage({ text: "Cupom aplicado com sucesso!", type: 'success' });
     } else if (cleanCode === "") {
       setAppliedCoupon("");
       localStorage.removeItem('ugclab_coupon');
+      window.dispatchEvent(new Event('couponChanged'));
       setMessage({ text: "", type: '' });
     } else {
       // Don't clear a previously working coupon if they just typed something invalid
       // but if we want to follow the previous logic where invalid clears it:
       setAppliedCoupon("");
       localStorage.removeItem('ugclab_coupon');
+      window.dispatchEvent(new Event('couponChanged'));
       setMessage({ text: "Cupom inválido.", type: 'error' });
     }
   };
@@ -81,8 +84,26 @@ export function Pricing() {
                 </button>
               </div>
             </div>
-            {message.text && (
-              <p className={`text-sm ${message.type === 'success' ? 'text-green-400' : 'text-red-400'}`}>
+            {message.text && message.type === 'success' && (
+              <div className="mt-2 relative overflow-hidden rounded-2xl bg-gradient-to-r from-[#FF2D85]/20 to-purple-500/20 border border-[#FF2D85]/30 p-4 shadow-[0_0_30px_rgba(255,45,133,0.15)] animate-fade-in w-full max-w-md">
+                <div className="absolute top-0 left-0 w-full h-1 bg-gradient-to-r from-[#FF2D85] to-purple-500"></div>
+                <div className="flex items-center gap-3">
+                  <div className="flex-shrink-0 w-10 h-10 rounded-full bg-[#FF2D85]/20 flex items-center justify-center border border-[#FF2D85]/30">
+                    <span className="text-xl">🎉</span>
+                  </div>
+                  <div className="text-left">
+                    <p className="text-[#FF2D85] font-bold text-sm sm:text-base uppercase tracking-wide">
+                      CUPOM APLICADO -40% OFF
+                    </p>
+                    <p className="text-white text-xs sm:text-sm font-medium mt-0.5">
+                      + KIT VIRAL PREMIUM DESBLOQUEADO
+                    </p>
+                  </div>
+                </div>
+              </div>
+            )}
+            {message.text && message.type === 'error' && (
+              <p className="text-sm text-red-400 mt-2">
                 {message.text}
               </p>
             )}

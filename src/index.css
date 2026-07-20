@@ -1,5 +1,20 @@
 @import "tailwindcss";
 
+:root {
+  --banner-height: 0px;
+}
+
+body.has-banner {
+  --banner-height: 48px;
+  padding-top: var(--banner-height);
+}
+
+@media (max-width: 639px) {
+  body.has-banner {
+    --banner-height: 64px;
+  }
+}
+
 @theme {
   --color-primary: #FF2D85;
 }

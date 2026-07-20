@@ -11,10 +11,12 @@ import { HowItWorks } from './components/HowItWorks';
 import { Pricing } from './components/Pricing';
 import { FAQ } from './components/FAQ';
 import { CTA, Footer } from './components/CTA';
+import { CouponBanner } from './components/CouponBanner';
 
 export default function App() {
   return (
     <div className="min-h-screen bg-[#05060F] relative font-sans">
+      <CouponBanner />
       <div className="fixed inset-0 z-0 pointer-events-none overflow-hidden bg-[#05060F]">
         <div className="absolute inset-0 grid-bg opacity-100"></div>
         <div className="absolute top-[-10%] left-[-10%] w-[60%] h-[60%] bg-[#FF2D85]/10 blur-[150px] rounded-full animate-pulse"></div>

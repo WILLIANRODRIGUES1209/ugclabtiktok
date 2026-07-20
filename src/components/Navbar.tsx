@@ -5,7 +5,10 @@ export function Navbar() {
   const [isOpen, setIsOpen] = useState(false);
 
   return (
-    <div className="fixed top-6 left-1/2 -translate-x-1/2 z-50 w-[95%] max-w-5xl">
+    <div 
+      className="fixed left-1/2 -translate-x-1/2 z-50 w-[95%] max-w-5xl transition-all duration-300"
+      style={{ top: 'calc(1.5rem + var(--banner-height))' }}
+    >
       <nav className="relative transition-all duration-500 rounded-full border shadow-2xl overflow-hidden backdrop-blur-2xl bg-white/[0.02] border-white/10">
         <div className="px-6 h-12 sm:h-14 flex items-center justify-between relative z-10">
           <a className="flex items-center gap-2" href="#inicio">
