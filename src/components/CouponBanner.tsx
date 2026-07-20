@@ -7,35 +7,37 @@ export function CouponBanner() {
   const [timeLeft, setTimeLeft] = useState(5 * 60 + 57); // 5 minutes 57 seconds
 
   useEffect(() => {
+    // Check URL first on initial load to match the logic of Pricing.tsx
+    const params = new URLSearchParams(window.location.search);
+    const cupomParam = params.get('coupon') || params.get('cupom');
+    
+    if (!cupomParam) {
+      setCoupon('');
+      document.body.classList.remove('has-banner');
+    } else {
+      const cleanCode = cupomParam.toUpperCase();
+      if (checkoutConfig.coupons[cleanCode]) {
+        setCoupon(cleanCode);
+        document.body.classList.add('has-banner');
+      }
+    }
+
     const checkCoupon = () => {
       const savedCoupon = localStorage.getItem('ugclab_coupon');
       if (savedCoupon && checkoutConfig.coupons[savedCoupon]) {
         setCoupon(savedCoupon);
         document.body.classList.add('has-banner');
       } else {
-        const params = new URLSearchParams(window.location.search);
-        const cupomParam = params.get('coupon') || params.get('cupom');
-        if (cupomParam && checkoutConfig.coupons[cupomParam.toUpperCase()]) {
-          setCoupon(cupomParam.toUpperCase());
-          document.body.classList.add('has-banner');
-        } else {
-          setCoupon('');
-          document.body.classList.remove('has-banner');
-        }
+        setCoupon('');
+        document.body.classList.remove('has-banner');
       }
     };
 
-    checkCoupon();
-
-    const handleStorageChange = () => {
-      checkCoupon();
-    };
-
-    window.addEventListener('storage', handleStorageChange);
+    window.addEventListener('storage', checkCoupon);
     window.addEventListener('couponChanged', checkCoupon);
 
     return () => {
-      window.removeEventListener('storage', handleStorageChange);
+      window.removeEventListener('storage', checkCoupon);
       window.removeEventListener('couponChanged', checkCoupon);
       document.body.classList.remove('has-banner');
     };
@@ -84,8 +86,8 @@ export function CouponBanner() {
         </div>
         
         <div className="flex items-center gap-2 text-center text-white/90 font-medium text-[10px] sm:text-xs">
-          <span className="hidden lg:inline whitespace-nowrap">🔥 3 pessoas utilizando esse cupom agora. Adquira antes que o cupom esgote!</span>
-          <span className="hidden sm:inline lg:hidden whitespace-nowrap">🔥 3 pessoas utilizando agora!</span>
+          <span className="hidden lg:inline whitespace-nowrap">🔥 7 pessoas utilizando esse cupom agora. Adquira antes que o cupom esgote!</span>
+          <span className="hidden sm:inline lg:hidden whitespace-nowrap">🔥 7 pessoas utilizando agora!</span>
         </div>
       </div>
     </div>

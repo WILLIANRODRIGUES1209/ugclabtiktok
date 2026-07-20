@@ -6,46 +6,53 @@ export function Pricing() {
   const [appliedCoupon, setAppliedCoupon] = useState('');
   const [message, setMessage] = useState({ text: '', type: '' });
 
-  // Load coupon from URL or localStorage on mount
+  // Load coupon from URL on mount
   useEffect(() => {
     const params = new URLSearchParams(window.location.search);
     const cupomParam = params.get('coupon') || params.get('cupom');
     
     if (cupomParam) {
-      applyCoupon(cupomParam);
+      applyCoupon(cupomParam, false);
     } else {
-      const savedCoupon = localStorage.getItem('ugclab_coupon');
-      if (savedCoupon) {
-        applyCoupon(savedCoupon);
-      }
+      setAppliedCoupon("");
+      setCouponInput("");
+      localStorage.removeItem('ugclab_coupon');
+      window.dispatchEvent(new Event('couponChanged'));
     }
   }, []);
 
-  const applyCoupon = (code: string) => {
+  const applyCoupon = (code: string, updateUrl: boolean = true) => {
     const cleanCode = code.trim().toUpperCase();
     if (checkoutConfig.coupons[cleanCode]) {
       setAppliedCoupon(cleanCode);
       setCouponInput(cleanCode);
       localStorage.setItem('ugclab_coupon', cleanCode);
+      if (updateUrl) {
+        window.history.replaceState(null, '', `?coupon=${cleanCode}${window.location.hash}`);
+      }
       window.dispatchEvent(new Event('couponChanged'));
       setMessage({ text: "Cupom aplicado com sucesso!", type: 'success' });
     } else if (cleanCode === "") {
       setAppliedCoupon("");
       localStorage.removeItem('ugclab_coupon');
+      if (updateUrl) {
+        window.history.replaceState(null, '', window.location.pathname + window.location.hash);
+      }
       window.dispatchEvent(new Event('couponChanged'));
       setMessage({ text: "", type: '' });
     } else {
-      // Don't clear a previously working coupon if they just typed something invalid
-      // but if we want to follow the previous logic where invalid clears it:
       setAppliedCoupon("");
       localStorage.removeItem('ugclab_coupon');
+      if (updateUrl) {
+        window.history.replaceState(null, '', window.location.pathname + window.location.hash);
+      }
       window.dispatchEvent(new Event('couponChanged'));
       setMessage({ text: "Cupom inválido.", type: 'error' });
     }
   };
 
   const handleApplyCoupon = () => {
-    applyCoupon(couponInput);
+    applyCoupon(couponInput, true);
   };
 
   const activePlan = appliedCoupon && checkoutConfig.coupons[appliedCoupon] 
@@ -96,7 +103,7 @@ export function Pricing() {
                       CUPOM APLICADO -40% OFF
                     </p>
                     <p className="text-white text-xs sm:text-sm font-medium mt-0.5">
-                      + KIT VIRAL PREMIUM DESBLOQUEADO
+                      + BIBLIOTECA DE PROMPTS DESBLOQUEADO
                     </p>
                   </div>
                 </div>
@@ -160,17 +167,20 @@ export function Pricing() {
                 {activePlan.hasDiscount ? (
                   <div className="flex flex-col gap-1">
                     <span className="text-xl font-medium text-white/50 line-through">R$ {checkoutConfig.default.priceYearly}</span>
-                    <div className="flex items-center gap-3">
-                      <span className="text-4xl font-bold text-[#FF2D85]">R$ {activePlan.priceYearly}</span>
+                    <div className="flex items-baseline gap-2">
+                      <span className="text-5xl font-black text-transparent bg-clip-text bg-gradient-to-r from-[#FF2D85] to-[#FF7B54] drop-shadow-[0_0_15px_rgba(255,45,133,0.5)]">12x 20,99</span>
                     </div>
-                    <div className="mt-1 bg-green-500/20 text-green-400 border border-green-500/30 px-3 py-1.5 rounded-lg text-xs font-bold inline-block w-max animate-pulse shadow-[0_0_15px_rgba(34,197,94,0.2)]">
-                      🔥 12X DE R$ 20,99
+                    <div className="mt-2 bg-[#FF2D85]/20 text-[#FF2D85] border border-[#FF2D85]/30 px-3 py-1.5 rounded-lg text-xs font-bold inline-block w-max animate-pulse">
+                      🔥 ACESSO VITALÍCIO LIBERADO
                     </div>
+                    <span className="text-white/40 text-[10px] mt-1">ou R$ {activePlan.priceYearly} à vista</span>
                   </div>
                 ) : (
-                  <span className="text-3xl font-medium text-white">R$ {activePlan.priceYearly}</span>
+                  <div className="flex flex-col gap-1">
+                    <span className="text-3xl font-medium text-white">12x R$ 49,90</span>
+                    <span className="text-white/40 text-[10px]">ou R$ {activePlan.priceYearly} à vista</span>
+                  </div>
                 )}
-                <span className="text-[#94A3B8] text-[9px] font-light uppercase tracking-wider">PAGAMENTO ÚNICO</span>
               </div>
             </div>
             <div className="space-y-2 mb-6 flex-grow relative z-10">
