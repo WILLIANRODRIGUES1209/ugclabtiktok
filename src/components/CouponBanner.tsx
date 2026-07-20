@@ -86,8 +86,8 @@ export function CouponBanner() {
         </div>
         
         <div className="flex items-center gap-2 text-center text-white/90 font-medium text-[10px] sm:text-xs">
-          <span className="hidden lg:inline whitespace-nowrap">🔥 7 pessoas utilizando esse cupom agora. Adquira antes que o cupom esgote!</span>
-          <span className="hidden sm:inline lg:hidden whitespace-nowrap">🔥 7 pessoas utilizando agora!</span>
+          <span className="hidden lg:inline whitespace-nowrap">🔥 3 pessoas utilizando esse cupom agora. Adquira antes que o cupom esgote!</span>
+          <span className="hidden sm:inline lg:hidden whitespace-nowrap">🔥 3 pessoas utilizando agora!</span>
         </div>
       </div>
     </div>
