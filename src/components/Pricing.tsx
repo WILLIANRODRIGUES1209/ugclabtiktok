@@ -173,12 +173,12 @@ export function Pricing() {
                     <div className="mt-2 bg-[#FF2D85]/20 text-[#FF2D85] border border-[#FF2D85]/30 px-3 py-1.5 rounded-lg text-xs font-bold inline-block w-max animate-pulse">
                       🔥 ACESSO VITALÍCIO LIBERADO
                     </div>
-                    <span className="text-white/40 text-[10px] mt-1">ou R$ {activePlan.priceYearly} à vista</span>
+                    <span className="text-base sm:text-lg font-bold text-transparent bg-clip-text bg-gradient-to-r from-[#FF2D85] to-[#FF7B54] mt-1">ou R$ {activePlan.priceYearly} à vista</span>
                   </div>
                 ) : (
                   <div className="flex flex-col gap-1">
                     <span className="text-3xl font-medium text-white">12x R$ 49,90</span>
-                    <span className="text-white/40 text-[10px]">ou R$ {activePlan.priceYearly} à vista</span>
+                    <span className="text-base sm:text-lg font-medium text-white/80 mt-1">ou R$ {activePlan.priceYearly} à vista</span>
                   </div>
                 )}
               </div>

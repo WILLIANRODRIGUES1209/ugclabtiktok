@@ -9,7 +9,7 @@ export function Navbar() {
       className="fixed left-1/2 -translate-x-1/2 z-50 w-[95%] max-w-5xl transition-all duration-300"
       style={{ top: 'calc(1.5rem + var(--banner-height))' }}
     >
-      <nav className="relative transition-all duration-500 rounded-full border shadow-2xl overflow-hidden backdrop-blur-2xl bg-white/[0.02] border-white/10">
+      <nav className={`relative transition-all duration-500 border shadow-2xl overflow-hidden backdrop-blur-2xl bg-white/[0.02] border-white/10 ${isOpen ? 'rounded-[2rem]' : 'rounded-full'}`}>
         <div className="px-6 h-12 sm:h-14 flex items-center justify-between relative z-10">
           <a className="flex items-center gap-2" href="#inicio">
             <img className="h-6 w-auto" src="https://www.ugclab.com.br/__l5e/assets-v1/00f03cb2-4d7b-4449-9d45-a0a01790a126/ugc-lab-logo.png" alt="UGC Lab" />
