@@ -100,7 +100,7 @@ export function Pricing() {
                   </div>
                   <div className="text-left">
                     <p className="text-[#FF2D85] font-bold text-sm sm:text-base uppercase tracking-wide">
-                      CUPOM APLICADO -40% OFF
+                      {activePlan.discountText || 'CUPOM APLICADO'}
                     </p>
                     <p className="text-white text-xs sm:text-sm font-medium mt-0.5">
                       + BIBLIOTECA DE PROMPTS DESBLOQUEADO
@@ -168,7 +168,7 @@ export function Pricing() {
                   <div className="flex flex-col gap-1">
                     <span className="text-xl font-medium text-white/50 line-through">R$ {checkoutConfig.default.priceYearly}</span>
                     <div className="flex items-baseline gap-2">
-                      <span className="text-5xl font-black text-transparent bg-clip-text bg-gradient-to-r from-[#FF2D85] to-[#FF7B54] drop-shadow-[0_0_15px_rgba(255,45,133,0.5)]">12x 20,99</span>
+                      <span className="text-5xl font-black text-transparent bg-clip-text bg-gradient-to-r from-[#FF2D85] to-[#FF7B54] drop-shadow-[0_0_15px_rgba(255,45,133,0.5)]">{activePlan.installmentYearly}</span>
                     </div>
                     <div className="mt-2 bg-[#FF2D85]/20 text-[#FF2D85] border border-[#FF2D85]/30 px-3 py-1.5 rounded-lg text-xs font-bold inline-block w-max animate-pulse">
                       🔥 ACESSO VITALÍCIO LIBERADO
@@ -177,7 +177,7 @@ export function Pricing() {
                   </div>
                 ) : (
                   <div className="flex flex-col gap-1">
-                    <span className="text-3xl font-medium text-white">12x R$ 49,90</span>
+                    <span className="text-3xl font-medium text-white">{activePlan.installmentYearly}</span>
                     <span className="text-base sm:text-lg font-medium text-white/80 mt-1">ou R$ {activePlan.priceYearly} à vista</span>
                   </div>
                 )}
